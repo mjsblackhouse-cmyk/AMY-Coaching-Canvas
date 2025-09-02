@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amy Gibbs - Coaching Canvas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .canvas-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .canvas-header {
+            background: linear-gradient(135deg, #2c5530, #4a7c59);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .canvas-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .canvas-header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto auto auto auto;
+            gap: 0;
+            min-height: 800px;
+        }
+
+        .canvas-section {
+            padding: 25px;
+            border: 1px solid #e8e8e8;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .canvas-section h3 {
+            color: #2c5530;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #4a7c59;
+            padding-bottom: 8px;
+        }
+
+        .canvas-content {
+            flex: 1;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .canvas-content ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .canvas-content li {
+            margin-bottom: 8px;
+        }
+
+        .strength-item {
+            background: #e8f5e8;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .development-item {
+            background: #fff3cd;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid #f39c12;
+        }
+
+        .goal-item {
+            background: #e3f2fd;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .metric-item {
+            background: #f3e5f5;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid #9c27b0;
+        }
+
+        .progress-item {
+            background: #e8f8f5;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid #00c851;
+        }
+
+        .section-vision {
+            grid-column: 1 / -1;
+            background: #f8f9ff;
+        }
+
+        .section-strengths {
+            background: #f0f8f0;
+        }
+
+        .section-development {
+            background: #fffbf0;
+        }
+
+        .section-stakeholders {
+            background: #f0f6ff;
+        }
+
+        .section-goals {
+            background: #e8f4fd;
+        }
+
+        .section-strategies {
+            background: #f5f0ff;
+        }
+
+        .section-obstacles {
+            background: #fff0f0;
+        }
+
+        .section-success {
+            background: #f0fff4;
+        }
+
+        .section-support {
+            background: #fff8f0;
+        }
+
+        .section-timeline {
+            grid-column: 1 / -1;
+            background: #f0f8f8;
+        }
+
+        .timeline-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .timeline-phase {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-top: 4px solid #4a7c59;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .timeline-phase h4 {
+            color: #2c5530;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .timeline-phase ul {
+            font-size: 0.9em;
+        }
+
+        .insight-box {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #2980b9;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .canvas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-vision,
+            .section-timeline {
+                grid-column: 1;
+            }
+            
+            .timeline-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .canvas-header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas-container">
+        <div class="canvas-header">
+            <h1>Leadership Coaching Canvas</h1>
+            <p>Amy Gibbs - Property Manager, Claremont Quarter (Hawaiian Group)</p>
+        </div>
+        
+        <div class="canvas-grid">
+            <!-- Vision Section -->
+            <div class="canvas-section section-vision">
+                <h3>🎯 Vision & Purpose</h3>
+                <div class="canvas-content">
+                    <div class="insight-box">
+                        "Leading with clarity and calm, integrating purpose with performance" — developing into a strategic leader who sees systems connections and drives meaningful implementation
+                    </div>
+                    <p><strong>12-Week Development Vision:</strong> Transition from competent property manager to recognized organizational leader, demonstrating strategic thinking, stakeholder influence, and team development capabilities.</p>
+                    
+                    <p><strong>Core Purpose:</strong> Build sustainable leadership practices that leverage natural systems thinking to create value across all stakeholder relationships while developing others to their full potential.</p>
+                    
+                    <p><strong>Leadership Philosophy:</strong> "Will it make the boat go faster?" - ensuring all activities contribute to meaningful progress and organizational success.</p>
+                </div>
+            </div>
+
+            <!-- Current Progress -->
+            <div class="canvas-section section-strengths">
+                <h3>📈 Recent Progress & Wins</h3>
+                <div class="canvas-content">
+                    <div class="progress-item">
+                        <strong>Ari's Transformation:</strong> Successfully coached team member from dependent to autonomous, demonstrating effective coaching capabilities
+                    </div>
+                    <div class="progress-item">
+                        <strong>European Insights Implementation:</strong> Ideas from business trip receiving immediate organizational support and action
+                    </div>
+                    <div class="progress-item">
+                        <strong>Enhanced Credibility:</strong> Team members now seeking opinions and showing increased trust in leadership judgment
+                    </div>
+                    <div class="progress-item">
+                        <strong>Structured Development:</strong> 12-week plan agreed with Doug, providing clear roadmap and accountability
+                    </div>
+                    <div class="progress-item">
+                        <strong>Reflection Practice:</strong> Consistent journaling showing deep self-awareness and leadership insights
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Strengths -->
+            <div class="canvas-section section-development">
+                <h3>💪 Core Leadership Strengths</h3>
+                <div class="canvas-content">
+                    <div class="strength-item">
+                        <strong>Systems Thinking:</strong> Natural ability to see connections and patterns, evidenced by European trip insights
+                    </div>
+                    <div class="strength-item">
+                        <strong>Coaching Ability:</strong> Demonstrated success developing Ari through patience and adaptive communication
+                    </div>
+                    <div class="strength-item">
+                        <strong>Implementation Focus:</strong> Moving from idea generation to execution with "get shit done" mentality
+                    </div>
+                    <div class="strength-item">
+                        <strong>Authentic Leadership:</strong> Leading in alignment with personal values while adapting style to individual needs
+                    </div>
+                    <div class="strength-item">
+                        <strong>Learning Agility:</strong> High self-awareness and commitment to continuous development
+                    </div>
+                </div>
+            </div>
+
+            <!-- Development Priorities -->
+            <div class="canvas-section section-stakeholders">
+                <h3>🚀 Current Development Priorities</h3>
+                <div class="canvas-content">
+                    <div class="development-item">
+                        <strong>External Stakeholder Relationships:</strong> Building influence with Town of Claremont, contractors, and community partners
+                    </div>
+                    <div class="development-item">
+                        <strong>Financial Fluency:</strong> Moving from absorbing financial insights to questioning and offering alternatives
+                    </div>
+                    <div class="development-item">
+                        <strong>Strategic Implementation:</strong> Converting ideas and insights into measurable business outcomes
+                    </div>
+                    <div class="development-item">
+                        <strong>Retailer Relationships:</strong> Building deeper connections with key decision makers and expanding influence
+                    </div>
+                    <div class="development-item">
+                        <strong>Team Leadership Scale:</strong> Extending coaching success with Ari to broader team development
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Stakeholders -->
+            <div class="canvas-section section-goals">
+                <h3>👥 Key Stakeholder Relationships</h3>
+                <div class="canvas-content">
+                    <p><strong>Internal Team:</strong></p>
+                    <ul>
+                        <li>Doug (Manager) - 12-week development partnership</li>
+                        <li>Ari (Direct Report) - Coaching success story</li>
+                        <li>Claire (Marketing) - Building mutual respect and collaboration</li>
+                        <li>Operations Manager - Operational efficiency partnership</li>
+                    </ul>
+                    
+                    <p><strong>External Stakeholders:</strong></p>
+                    <ul>
+                        <li>Town of Claremont - Challenging but critical relationship</li>
+                        <li>Retailers (20+ CEO-level) - Key business relationships</li>
+                        <li>Contractors - Operational partnerships</li>
+                        <li>Community partners - Broader ecosystem influence</li>
+                    </ul>
+                    
+                    <p><strong>Development Relationships:</strong></p>
+                    <ul>
+                        <li>Michael Smith (Coach) - Strategic development support</li>
+                        <li>Veronica (Finance) - Financial acumen development</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Strategic Goals -->
+            <div class="canvas-section section-strategies">
+                <h3>🎯 12-Week Strategic Goals</h3>
+                <div class="canvas-content">
+                    <div class="goal-item">
+                        <strong>Stakeholder Leadership:</strong> Establish productive relationships with resistant external stakeholders, particularly Town of Claremont
+                    </div>
+                    <div class="goal-item">
+                        <strong>Financial Acumen:</strong> Transition from absorbing to questioning financial data and offering alternative perspectives
+                    </div>
+                    <div class="goal-item">
+                        <strong>Implementation Excellence:</strong> Execute one significant European-inspired initiative from concept to measurable results
+                    </div>
+                    <div class="goal-item">
+                        <strong>Team Development:</strong> Extend coaching success beyond Ari to develop broader team capabilities
+                    </div>
+                    <div class="goal-item">
+                        <strong>Strategic Influence:</strong> Demonstrate "coach's box" perspective in organizational decision-making
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Obstacles -->
+            <div class="canvas-section section-obstacles">
+                <h3>⚠️ Current Challenges</h3>
+                <div class="canvas-content">
+                    <p><strong>External Relationships:</strong></p>
+                    <ul>
+                        <li>Town of Claremont resistance to engagement</li>
+                        <li>Limited access to retailer decision-makers</li>
+                        <li>Contractor relationships in transition</li>
+                    </ul>
+                    
+                    <p><strong>Organizational:</strong></p>
+                    <ul>
+                        <li>Need for deeper Perth office integration</li>
+                        <li>Building credibility in financial discussions</li>
+                        <li>Balancing individual development with team needs</li>
+                    </ul>
+                    
+                    <p><strong>Personal Development:</strong></p>
+                    <ul>
+                        <li>Moving from agreeable to appropriately challenging</li>
+                        <li>Confidence in financial questioning and alternatives</li>
+                        <li>Time management during high-activity periods</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Success Indicators -->
+            <div class="canvas-section section-success">
+                <h3>📊 Success Indicators</h3>
+                <div class="canvas-content">
+                    <div class="metric-item">
+                        <strong>Stakeholder Feedback:</strong> Improved relationship quality with external stakeholders, measured through engagement frequency and collaboration quality
+                    </div>
+                    <div class="metric-item">
+                        <strong>Financial Contribution:</strong> Evidence of questioning financial assumptions and contributing alternative perspectives in meetings
+                    </div>
+                    <div class="metric-item">
+                        <strong>Implementation Results:</strong> Successful delivery of European-inspired initiative with measurable business impact
+                    </div>
+                    <div class="metric-item">
+                        <strong>Team Development:</strong> Additional team members demonstrating growth similar to Ari's development trajectory
+                    </div>
+                    <div class="metric-item">
+                        <strong>Organizational Recognition:</strong> Increased involvement in strategic discussions and decision-making processes
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Systems -->
+            <div class="canvas-section section-support">
+                <h3>🤝 Development Support System</h3>
+                <div class="canvas-content">
+                    <p><strong>Coaching Partnership:</strong></p>
+                    <ul>
+                        <li>Regular sessions with Michael Smith</li>
+                        <li>Structured reflection practice and journaling</li>
+                        <li>12-week development plan accountability</li>
+                    </ul>
+                    
+                    <p><strong>Organizational Support:</strong></p>
+                    <ul>
+                        <li>Doug's committed involvement in development process</li>
+                        <li>Claremont Quarter team collaborative culture</li>
+                        <li>European trip insights implementation support</li>
+                    </ul>
+                    
+                    <p><strong>Learning Resources:</strong></p>
+                    <ul>
+                        <li>Financial mentoring through Veronica</li>
+                        <li>Real-time coaching practice with Ari</li>
+                        <li>Retailer trip networking opportunities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Development Timeline -->
+            <div class="canvas-section section-timeline">
+                <h3>📅 12-Week Development Timeline</h3>
+                <div class="canvas-content">
+                    <div class="timeline-container">
+                        <div class="timeline-phase">
+                            <h4>Weeks 1-3: Foundation</h4>
+                            <ul>
+                                <li>Implement one European-inspired initiative</li>
+                                <li>Conduct deeper development conversation with Ari</li>
+                                <li>Develop Town of Claremont engagement strategy</li>
+                                <li>Leverage retailer trip for relationship building</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="timeline-phase">
+                            <h4>Weeks 4-6: Building</h4>
+                            <ul>
+                                <li>Demonstrate financial questioning in meetings</li>
+                                <li>Establish external stakeholder relationships</li>
+                                <li>Extend coaching approach to additional team members</li>
+                                <li>Measure implementation project progress</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="timeline-phase">
+                            <h4>Weeks 7-9: Integration</h4>
+                            <ul>
+                                <li>Lead strategic initiative from conception to delivery</li>
+                                <li>Facilitate stakeholder collaboration projects</li>
+                                <li>Demonstrate systems thinking in organizational decisions</li>
+                                <li>Mentor additional team members</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="timeline-phase">
+                            <h4>Weeks 10-12: Consolidation</h4>
+                            <ul>
+                                <li>Evaluate implementation project outcomes</li>
+                                <li>Document stakeholder relationship improvements</li>
+                                <li>Assess team development progress</li>
+                                <li>Plan next development phase</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
